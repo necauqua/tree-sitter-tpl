@@ -63,13 +63,6 @@
             {
               "type": "SYMBOL",
               "name": "command"
-            },
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_text"
-              }
             }
           ]
         },
@@ -124,7 +117,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "expression"
+                  "name": "_command_argument"
                 },
                 {
                   "type": "SYMBOL",
@@ -139,6 +132,43 @@
           }
         ]
       }
+    },
+    "_command_argument": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "reader_macro"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "list"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "number"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC",
+              "value": -1,
+              "content": {
+                "type": "PATTERN",
+                "value": "[^(\\[\";\\r\\n\\t\\v\\f \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\u034f󠀀][^\";\\r\\n\\t\\v\\f \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\u034f󠀀]*"
+              }
+            }
+          },
+          "named": true,
+          "value": "identifier"
+        }
+      ]
     },
     "freetext": {
       "type": "TOKEN",

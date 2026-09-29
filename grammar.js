@@ -13,6 +13,10 @@ const whitespace = new RegExp(`[${SPACE}]+`);
 // a word: anything except `(`, `)`, `[`, `]`, `"`, `;` and whitespace
 const word = `[^()\\[\\]";\\r\\n${SPACE}]+`;
 
+// a word in the arguments of a command: it can have brackets, but not at
+// the start, where `(`/`[` start a list (`:)`, `:(`, `f(x)`, a lone `)`)
+const commandWord = `[^(\\[";\\r\\n${SPACE}][^";\\r\\n${SPACE}]*`;
+
 module.exports = grammar({
   name: "tpl",
 
@@ -27,7 +31,7 @@ module.exports = grammar({
     // anywhere else `!name` is freetext
     _line: ($) =>
       choice(
-        seq(optional(whitespace), $.command, repeat($._text)),
+        seq(optional(whitespace), $.command),
         repeat1($._text),
       ),
 
@@ -39,8 +43,19 @@ module.exports = grammar({
       prec.right(
         seq(
           $.command_identifier,
-          repeat(choice($.expression, $.comment, whitespace)),
+          repeat(choice($._command_argument, $.comment, whitespace)),
         ),
+      ),
+
+    // the same as `expression`, but a word can have brackets, so that a
+    // command takes all the text until the end of the line
+    _command_argument: ($) =>
+      choice(
+        $.reader_macro,
+        $.list,
+        $.string,
+        $.number,
+        alias(token(prec(-1, new RegExp(commandWord))), $.identifier),
       ),
 
     // exclude list, comment starts and newlines so freetext stops there
