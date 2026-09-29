@@ -2,6 +2,17 @@
 
 const uint = () => choice("0", /[1-9]\d*/);
 
+// Unicode White_Space without \r and \n, and the invisible characters that
+// chat clients (Chatterino, 7TV) add to a repeated message: U+034F and U+E0000
+const SPACE =
+  "\\t\\v\\f \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000" +
+  "\\u034f\u{E0000}";
+
+const whitespace = new RegExp(`[${SPACE}]+`);
+
+// a word: anything except `(`, `)`, `[`, `]`, `"`, `;` and whitespace
+const word = `[^()\\[\\]";\\r\\n${SPACE}]+`;
+
 module.exports = grammar({
   name: "tpl",
 
@@ -12,13 +23,13 @@ module.exports = grammar({
     source_file: ($) =>
       repeat(choice($.command, $.list, $.comment, $.freetext, $.newline)),
 
-    newline: () => /\r?\n/,
+    newline: () => /\r\n?|\n/,
 
     command: ($) =>
       prec.right(
         seq(
           $.command_identifier,
-          repeat(choice($.expression, $.comment, /[ \t]+/)),
+          repeat(choice($.expression, $.comment, whitespace)),
         ),
       ),
 
@@ -27,7 +38,7 @@ module.exports = grammar({
     // no multiline comments, and single-line comments can stop before eol with another ;
     comment: () => token(seq(";", /[^;\r\n]*/, optional(";"))),
 
-    _list_item: ($) => choice($.expression, $.comment, $.newline, /[ \t]+/),
+    _list_item: ($) => choice($.expression, $.comment, $.newline, whitespace),
 
     list: ($) =>
       choice(
@@ -60,7 +71,7 @@ module.exports = grammar({
       seq(
         "#",
         choice(
-          alias(token.immediate(/[^()\[\]";\s]+/), $.dispatch_word),
+          alias(token.immediate(new RegExp(word)), $.dispatch_word),
           $.list,
         ),
       ),
@@ -97,8 +108,7 @@ module.exports = grammar({
         ),
       ),
 
-    // anything excluding `(`, `)`, `[`, `]`, `"`, `;` and whitespace
-    identifier: () => token(prec(-1, /[^()\[\]";\s]+/)),
-    command_identifier: () => /![^()\[\]";\s]+/,
+    identifier: () => token(prec(-1, new RegExp(word))),
+    command_identifier: () => new RegExp(`!${word}`),
   },
 });

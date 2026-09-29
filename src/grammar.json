@@ -31,7 +31,7 @@
     },
     "newline": {
       "type": "PATTERN",
-      "value": "\\r?\\n"
+      "value": "\\r\\n?|\\n"
     },
     "command": {
       "type": "PREC_RIGHT",
@@ -58,7 +58,7 @@
                 },
                 {
                   "type": "PATTERN",
-                  "value": "[ \\t]+"
+                  "value": "[\\t\\v\\f \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\u034f󠀀]+"
                 }
               ]
             }
@@ -122,7 +122,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[ \\t]+"
+          "value": "[\\t\\v\\f \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\u034f󠀀]+"
         }
       ]
     },
@@ -306,7 +306,7 @@
                 "type": "IMMEDIATE_TOKEN",
                 "content": {
                   "type": "PATTERN",
-                  "value": "[^()\\[\\]\";\\s]+"
+                  "value": "[^()\\[\\]\";\\r\\n\\t\\v\\f \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\u034f󠀀]+"
                 }
               },
               "named": true,
@@ -630,13 +630,13 @@
         "value": -1,
         "content": {
           "type": "PATTERN",
-          "value": "[^()\\[\\]\";\\s]+"
+          "value": "[^()\\[\\]\";\\r\\n\\t\\v\\f \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\u034f󠀀]+"
         }
       }
     },
     "command_identifier": {
       "type": "PATTERN",
-      "value": "![^()\\[\\]\";\\s]+"
+      "value": "![^()\\[\\]\";\\r\\n\\t\\v\\f \\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\u034f󠀀]+"
     }
   },
   "extras": [],
