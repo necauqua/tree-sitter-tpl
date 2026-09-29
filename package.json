@@ -1,13 +1,9 @@
 {
   "name": "tree-sitter-tpl",
   "version": "0.1.0",
-  "main": "bindings/node",
   "scripts": {
-    "build": "tree-sitter generate && npm install",
+    "build": "tree-sitter generate --no-bindings",
     "test": "tree-sitter test"
-  },
-  "dependencies": {
-    "nan": "^2.17.0"
   },
   "devDependencies": {
     "tree-sitter-cli": "^0.20.7"

@@ -7,6 +7,5 @@
   outputs = { dsh, ... }:
     dsh.make (pkgs: with pkgs; [
       nodejs
-      python3
     ]);
 }
