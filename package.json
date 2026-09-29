@@ -14,7 +14,8 @@
       "file-types": [
         "tpl"
       ],
-      "injection-regex": "tpl"
+      "injection-regex": "tpl",
+      "highlights": "queries/highlights.scm"
     }
   ]
 }
