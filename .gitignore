@@ -1,6 +1,7 @@
 .direnv
 node_modules
-bindings
+bindings/node
 build
 binding.gyp
-Cargo.toml
+target
+Cargo.lock
