@@ -1,3 +1,6 @@
+; When several patterns capture the same node, Zed uses the last one, thus
+; the general patterns are first and the special cases after them.
+
 ["(" ")" "[" "]"] @punctuation.bracket
 
 (number) @number
@@ -13,23 +16,57 @@
   .
   (identifier) @function)
 
-(reader_macro) @operator
+["'" "`" "~" "~@" "%"] @operator
 (m_get [(identifier) (number)] @variable)
-(m_dispatch) @keyword
+
+(m_dispatch
+  "#" @punctuation.special
+  (list))
+
+((m_dispatch) @boolean
+  (#match? @boolean "^#[tf]$"))
+
+((m_dispatch) @number
+  (#match? @number "^#(-?inf|nan)$"))
 
 (list
   .
   (identifier) @keyword
   (#match? @keyword
-   "^(if|let|do|fn|macro|quote|quasiquote|unquote|unquote-splicing)$"
+   "^(if|let|do|fn|macro|quote|quasiquote|unquote|unquote-splicing|set!|defn|defm|try|catch|recur|when|unless|for|while|and|or)$"
    ))
 
 (list
   .
   (identifier) @keyword
-  (#match? @keyword "^(fn|macro|defn|defm|set!)$")
+  (#eq? @keyword "set!")
+  .
+  (identifier) @variable)
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(set!|fn|macro)$")
+  .
+  (identifier) @function.definition
+  .
+  (list
+    .
+    (identifier) @keyword))
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(defn|defm)$")
   .
   (identifier) @function.definition)
+
+(list
+  .
+  (identifier) @keyword
+  (#eq? @keyword "catch")
+  .
+  (identifier) @variable)
 
 (list
   .
