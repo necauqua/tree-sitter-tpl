@@ -1,0 +1,171 @@
+================================================================================
+Reader macros
+================================================================================
+('a `b ~c ~@d %e %%f %1)
+--------------------------------------------------------------------------------
+
+(source_file
+  (list
+    (reader_macro
+      (m_quote
+        (identifier)))
+    (reader_macro
+      (m_quasiquote
+        (identifier)))
+    (reader_macro
+      (m_unquote
+        (identifier)))
+    (reader_macro
+      (m_unquote_splicing
+        (identifier)))
+    (reader_macro
+      (m_get
+        (identifier)))
+    (reader_macro
+      (m_get
+        (reader_macro
+          (m_get
+            (identifier)))))
+    (reader_macro
+      (m_get
+        (number
+          (int))))))
+
+================================================================================
+Reader macro characters in an identifier
+================================================================================
+(a'b a%b a#b a~b)
+--------------------------------------------------------------------------------
+
+(source_file
+  (list
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)))
+
+================================================================================
+Reader macro without an expression
+================================================================================
+(a ')
+--------------------------------------------------------------------------------
+
+(source_file
+  (list
+    (identifier)
+    (reader_macro
+      (m_quote
+        (number
+          (MISSING int))))))
+
+================================================================================
+Reader macro arguments
+================================================================================
+('"s" '(a) `(a ~b ~@c) %1.5 %%x '~@x #(#(a)))
+--------------------------------------------------------------------------------
+
+(source_file
+  (list
+    (reader_macro
+      (m_quote
+        (string
+          (string_text))))
+    (reader_macro
+      (m_quote
+        (list
+          (identifier))))
+    (reader_macro
+      (m_quasiquote
+        (list
+          (identifier)
+          (reader_macro
+            (m_unquote
+              (identifier)))
+          (reader_macro
+            (m_unquote_splicing
+              (identifier))))))
+    (reader_macro
+      (m_get
+        (number
+          (float))))
+    (reader_macro
+      (m_get
+        (reader_macro
+          (m_get
+            (identifier)))))
+    (reader_macro
+      (m_quote
+        (reader_macro
+          (m_unquote_splicing
+            (identifier)))))
+    (reader_macro
+      (m_dispatch
+        (list
+          (reader_macro
+            (m_dispatch
+              (list
+                (identifier)))))))))
+
+================================================================================
+Reader macro argument kinds
+================================================================================
+(%(a) %"s" `1 `'a `"s" ~(a) ~1 ~'a ~"s" ~@(a) ~@1 ~@'a ~@"s")
+--------------------------------------------------------------------------------
+
+(source_file
+  (list
+    (reader_macro
+      (m_get
+        (list
+          (identifier))))
+    (reader_macro
+      (m_get
+        (string
+          (string_text))))
+    (reader_macro
+      (m_quasiquote
+        (number
+          (int))))
+    (reader_macro
+      (m_quasiquote
+        (reader_macro
+          (m_quote
+            (identifier)))))
+    (reader_macro
+      (m_quasiquote
+        (string
+          (string_text))))
+    (reader_macro
+      (m_unquote
+        (list
+          (identifier))))
+    (reader_macro
+      (m_unquote
+        (number
+          (int))))
+    (reader_macro
+      (m_unquote
+        (reader_macro
+          (m_quote
+            (identifier)))))
+    (reader_macro
+      (m_unquote
+        (string
+          (string_text))))
+    (reader_macro
+      (m_unquote_splicing
+        (list
+          (identifier))))
+    (reader_macro
+      (m_unquote_splicing
+        (number
+          (int))))
+    (reader_macro
+      (m_unquote_splicing
+        (reader_macro
+          (m_quote
+            (identifier)))))
+    (reader_macro
+      (m_unquote_splicing
+        (string
+          (string_text))))))

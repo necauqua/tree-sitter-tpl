@@ -1,0 +1,146 @@
+================================================================================
+Command
+================================================================================
+!cmd a (b c) %d
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (command_identifier)
+    (identifier)
+    (list
+      (identifier)
+      (identifier))
+    (reader_macro
+      (m_get
+        (identifier)))))
+
+================================================================================
+Indented command
+================================================================================
+  	!cmd x
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (command_identifier)
+    (identifier)))
+
+================================================================================
+Command not at the start of a line
+================================================================================
+(x)!a 1
+(x) !b 2
+hi !c 3
+;c; !d 4
+--------------------------------------------------------------------------------
+
+(source_file
+  (list
+    (identifier))
+  (freetext)
+  (newline)
+  (list
+    (identifier))
+  (freetext)
+  (newline)
+  (freetext)
+  (newline)
+  (comment)
+  (freetext))
+
+================================================================================
+Command with a multiline list
+================================================================================
+!a (b
+c) d
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (command_identifier)
+    (list
+      (identifier)
+      (newline)
+      (identifier))
+    (identifier)))
+
+================================================================================
+Command with freetext
+================================================================================
+!a b :) c
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (command_identifier)
+    (identifier)
+    (identifier))
+  (freetext))
+
+================================================================================
+Command without arguments
+================================================================================
+!a
+!b ;c
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (command_identifier))
+  (newline)
+  (command
+    (command_identifier)
+    (comment)))
+
+================================================================================
+Command arguments
+================================================================================
+!a "s" 1 'b `c ~d ~@e #t #(f) [g] ;h; i　j
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (command_identifier)
+    (string
+      (string_text))
+    (number
+      (int))
+    (reader_macro
+      (m_quote
+        (identifier)))
+    (reader_macro
+      (m_quasiquote
+        (identifier)))
+    (reader_macro
+      (m_unquote
+        (identifier)))
+    (reader_macro
+      (m_unquote_splicing
+        (identifier)))
+    (reader_macro
+      (m_dispatch
+        (dispatch_word)))
+    (reader_macro
+      (m_dispatch
+        (list
+          (identifier))))
+    (list
+      (identifier))
+    (comment)
+    (identifier)
+    (identifier)))
+
+================================================================================
+Unclosed string in a command
+================================================================================
+!a b "c
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (command_identifier)
+    (identifier)
+    (string
+      (string_text)
+      (MISSING """))))

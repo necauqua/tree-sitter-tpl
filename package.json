@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "scripts": {
     "build": "tree-sitter generate --no-bindings",
-    "test": "tree-sitter test"
+    "test": "tree-sitter test && node test/coverage.js"
   },
   "devDependencies": {
     "tree-sitter-cli": "^0.20.7"
