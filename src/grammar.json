@@ -301,24 +301,16 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
-              "value": "t"
-            },
-            {
-              "type": "STRING",
-              "value": "f"
-            },
-            {
-              "type": "STRING",
-              "value": "inf"
-            },
-            {
-              "type": "STRING",
-              "value": "-inf"
-            },
-            {
-              "type": "STRING",
-              "value": "nan"
+              "type": "ALIAS",
+              "content": {
+                "type": "IMMEDIATE_TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[^()\\[\\]\";\\s]+"
+                }
+              },
+              "named": true,
+              "value": "dispatch_word"
             },
             {
               "type": "SYMBOL",

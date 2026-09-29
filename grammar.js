@@ -54,7 +54,16 @@ module.exports = grammar({
     m_unquote_splicing: ($) => seq("~@", $.expression),
     m_unquote: ($) => seq("~", $.expression),
     m_get: ($) => seq("%", $.expression),
-    m_dispatch: ($) => seq("#", choice("t", "f", "inf", "-inf", "nan", $.list)),
+    // the reader checks the word (`t`, `f`, `inf`, `-inf`, `nan`), so that
+    // e.g. `#true` is an error and not `#t rue`
+    m_dispatch: ($) =>
+      seq(
+        "#",
+        choice(
+          alias(token.immediate(/[^()\[\]";\s]+/), $.dispatch_word),
+          $.list,
+        ),
+      ),
 
     string: ($) =>
       seq('"', repeat(choice($.string_text, $.string_escape)), '"'),

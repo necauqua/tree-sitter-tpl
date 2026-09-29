@@ -77,8 +77,12 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": false,
+      "required": true,
       "types": [
+        {
+          "type": "dispatch_word",
+          "named": true
+        },
         {
           "type": "list",
           "named": true
@@ -294,10 +298,6 @@
     "named": false
   },
   {
-    "type": "-inf",
-    "named": false
-  },
-  {
     "type": "[",
     "named": false
   },
@@ -318,8 +318,8 @@
     "named": true
   },
   {
-    "type": "f",
-    "named": false
+    "type": "dispatch_word",
+    "named": true
   },
   {
     "type": "float",
@@ -338,16 +338,8 @@
     "named": true
   },
   {
-    "type": "inf",
-    "named": false
-  },
-  {
     "type": "int",
     "named": true
-  },
-  {
-    "type": "nan",
-    "named": false
   },
   {
     "type": "newline",
@@ -360,10 +352,6 @@
   {
     "type": "string_text",
     "named": true
-  },
-  {
-    "type": "t",
-    "named": false
   },
   {
     "type": "~",
