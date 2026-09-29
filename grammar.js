@@ -21,7 +21,17 @@ module.exports = grammar({
 
   rules: {
     source_file: ($) =>
-      repeat(choice($.command, $.list, $.comment, $.freetext, $.newline)),
+      seq(optional($._line), repeat(seq($.newline, optional($._line)))),
+
+    // a command is only at the start of a line, after optional whitespace;
+    // anywhere else `!name` is freetext
+    _line: ($) =>
+      choice(
+        seq(optional(whitespace), $.command, repeat($._text)),
+        repeat1($._text),
+      ),
+
+    _text: ($) => choice($.list, $.comment, $.freetext, whitespace),
 
     newline: () => /\r\n?|\n/,
 
