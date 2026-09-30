@@ -16,39 +16,20 @@
 
 [(comment) (freetext)] @comment
 
-; the comment immediately before an expression is its doc (meta);
-; only up to three lines
+; the comments immediately before an expression are its doc (meta): one
+; comment per line, no blank line. Of two comments on one line, only the
+; last one is doc.
+; `(newline)?` in place of two patterns does not keep the anchors when the
+; newline is absent.
 (_
+  ((comment) @comment.doc . (newline))*
+  .
   (comment) @comment.doc
   .
   [(list) (command) (identifier) (number) (string) (reader_macro)])
 
 (_
-  (comment) @comment.doc
-  .
-  (newline)
-  .
-  [(list) (command) (identifier) (number) (string) (reader_macro)])
-
-(_
-  (comment) @comment.doc
-  .
-  (newline)
-  .
-  (comment) @comment.doc
-  .
-  (newline)
-  .
-  [(list) (command) (identifier) (number) (string) (reader_macro)])
-
-(_
-  (comment) @comment.doc
-  .
-  (newline)
-  .
-  (comment) @comment.doc
-  .
-  (newline)
+  ((comment) @comment.doc . (newline))*
   .
   (comment) @comment.doc
   .
