@@ -169,3 +169,33 @@ Reader macro argument kinds
       (m_unquote_splicing
         (string
           (string_text))))))
+
+================================================================================
+Top reader macro
+================================================================================
+(^a ^%b ^(c) ^"s" ^1 a^b)
+--------------------------------------------------------------------------------
+
+(source_file
+  (list
+    (reader_macro
+      (m_top
+        (identifier)))
+    (reader_macro
+      (m_top
+        (reader_macro
+          (m_get
+            (identifier)))))
+    (reader_macro
+      (m_top
+        (list
+          (identifier))))
+    (reader_macro
+      (m_top
+        (string
+          (string_text))))
+    (reader_macro
+      (m_top
+        (number
+          (int))))
+    (identifier)))

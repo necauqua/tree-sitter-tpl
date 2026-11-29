@@ -616,8 +616,9 @@
   .
   (identifier) @function)
 
-["'" "`" "~" "~@" "%"] @operator
+["'" "`" "~" "~@" "%" "^"] @operator
 (m_get [(identifier) (number)] @variable)
+(m_top (identifier) @variable)
 
 (m_dispatch
   "#" @punctuation.special
