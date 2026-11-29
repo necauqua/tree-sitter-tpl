@@ -84,7 +84,7 @@
   .
   (identifier) @keyword
   (#match? @keyword
-   "^(if|let|do|fn|macro|quote|quasiquote|unquote|unquote-splicing|set!|defn|defm|try|catch|recur|when|unless|for|while|and|or)$"
+   "^(if|let|do|fn|macro|quote|quasiquote|unquote|unquote-splicing|def|set!|defn|defm|try|catch|recur|when|unless|for|while|and|or)$"
    ))
 
 ; definitions
@@ -92,14 +92,14 @@
 (list
   .
   (identifier) @keyword
-  (#eq? @keyword "set!")
+  (#match? @keyword "^(def|set!)$")
   .
   (identifier) @variable)
 
 (list
   .
   (identifier) @keyword
-  (#match? @keyword "^(set!|fn|macro)$")
+  (#match? @keyword "^(def|set!|fn|macro)$")
   .
   (identifier) @function.definition
   .
