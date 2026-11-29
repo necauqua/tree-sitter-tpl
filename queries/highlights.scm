@@ -16,22 +16,571 @@
 
 [(comment) (freetext)] @comment
 
-; the comments immediately before an expression are its doc (meta): one
-; comment per line, no blank line. Of two comments on one line, only the
-; last one is doc.
-; `(newline)?` in place of two patterns does not keep the anchors when the
-; newline is absent.
-(_
-  ((comment) @comment.doc . (newline))*
+; the docs (meta): the comments immediately before the first body
+; expression of `fn`/`macro`/`defn`/`defm` and before the value of `def`:
+; one comment per line, no blank line after them. Of two comments on one
+; line, only the last one is doc. The variants are separate patterns: a
+; `(newline)?` or a quantifier that matches no node does not keep the
+; anchors next to it.
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(fn|macro)$")
+  .
+  (list)
   .
   (comment) @comment.doc
   .
   [(list) (command) (identifier) (number) (string) (reader_macro)])
 
-(_
-  ((comment) @comment.doc . (newline))*
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(fn|macro)$")
+  .
+  (list)
   .
   (comment) @comment.doc
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(fn|macro)$")
+  .
+  (list)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(fn|macro)$")
+  .
+  (list)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(fn|macro)$")
+  .
+  (list)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(fn|macro)$")
+  .
+  (list)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(fn|macro)$")
+  .
+  (list)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(fn|macro)$")
+  .
+  (list)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(fn|macro)$")
+  .
+  (list)
+  .
+  (newline)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(fn|macro)$")
+  .
+  (list)
+  .
+  (newline)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(fn|macro)$")
+  .
+  (list)
+  .
+  (newline)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(fn|macro)$")
+  .
+  (list)
+  .
+  (newline)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(defn|defm)$")
+  .
+  (identifier)
+  .
+  (list)
+  .
+  (comment) @comment.doc
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(defn|defm)$")
+  .
+  (identifier)
+  .
+  (list)
+  .
+  (comment) @comment.doc
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(defn|defm)$")
+  .
+  (identifier)
+  .
+  (list)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(defn|defm)$")
+  .
+  (identifier)
+  .
+  (list)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(defn|defm)$")
+  .
+  (identifier)
+  .
+  (list)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(defn|defm)$")
+  .
+  (identifier)
+  .
+  (list)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(defn|defm)$")
+  .
+  (identifier)
+  .
+  (list)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(defn|defm)$")
+  .
+  (identifier)
+  .
+  (list)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(defn|defm)$")
+  .
+  (identifier)
+  .
+  (list)
+  .
+  (newline)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(defn|defm)$")
+  .
+  (identifier)
+  .
+  (list)
+  .
+  (newline)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(defn|defm)$")
+  .
+  (identifier)
+  .
+  (list)
+  .
+  (newline)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#match? @keyword "^(defn|defm)$")
+  .
+  (identifier)
+  .
+  (list)
+  .
+  (newline)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#eq? @keyword "def")
+  .
+  (identifier)
+  .
+  (comment) @comment.doc
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#eq? @keyword "def")
+  .
+  (identifier)
+  .
+  (comment) @comment.doc
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#eq? @keyword "def")
+  .
+  (identifier)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#eq? @keyword "def")
+  .
+  (identifier)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#eq? @keyword "def")
+  .
+  (identifier)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#eq? @keyword "def")
+  .
+  (identifier)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#eq? @keyword "def")
+  .
+  (identifier)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#eq? @keyword "def")
+  .
+  (identifier)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#eq? @keyword "def")
+  .
+  (identifier)
+  .
+  (newline)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#eq? @keyword "def")
+  .
+  (identifier)
+  .
+  (newline)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  (newline)
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#eq? @keyword "def")
+  .
+  (identifier)
+  .
+  (newline)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
+  .
+  [(list) (command) (identifier) (number) (string) (reader_macro)])
+
+(list
+  .
+  (identifier) @keyword
+  (#eq? @keyword "def")
+  .
+  (identifier)
+  .
+  (newline)
+  .
+  (newline)
+  .
+  (comment) @comment.doc
+  .
+  ((newline) . (comment) @comment.doc)+
   .
   (newline)
   .
