@@ -192,14 +192,14 @@
           },
           {
             "type": "PATTERN",
-            "value": "[^;\\r\\n]*"
+            "value": "([^;\\r\\n]|;+[^.;\\r\\n])*;*"
           },
           {
             "type": "CHOICE",
             "members": [
               {
                 "type": "STRING",
-                "value": ";"
+                "value": "."
               },
               {
                 "type": "BLANK"

@@ -60,8 +60,9 @@ module.exports = grammar({
 
     // exclude list, comment starts and newlines so freetext stops there
     freetext: () => token(prec(-2, /[^(\[;\r\n]+/)),
-    // no multiline comments, and single-line comments can stop before eol with another ;
-    comment: () => token(seq(";", /[^;\r\n]*/, optional(";"))),
+    // no multiline comments: a comment ends at the end of the line, or after
+    // a `;.` (a chat message is one line); other `;` are part of the comment
+    comment: () => token(seq(";", /([^;\r\n]|;+[^.;\r\n])*;*/, optional("."))),
 
     _list_item: ($) => choice($.expression, $.comment, $.newline, whitespace),
 
