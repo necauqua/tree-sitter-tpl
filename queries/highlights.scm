@@ -84,7 +84,7 @@
   .
   (identifier) @keyword
   (#match? @keyword
-   "^(if|let|do|fn|macro|quote|quasiquote|unquote|unquote-splicing|def|set!|defn|defm|try|catch|recur|when|unless|for|while|and|or)$"
+   "^(if|let|do|fn|macro|quote|quasiquote|unquote|unquote-splicing|def|set!|defn|defm|try|catch|finally|recur|when|unless|for|while|and|or)$"
    ))
 
 ; definitions
