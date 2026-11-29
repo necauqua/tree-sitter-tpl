@@ -8,7 +8,7 @@
 
 (number) @number
 (string) @string
-; bare words are strings
+; bare words are symbols, which are data like strings
 (identifier) @string
 (command_identifier) @function
 
