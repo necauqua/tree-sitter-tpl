@@ -10,12 +10,14 @@ const SPACE =
 
 const whitespace = new RegExp(`[${SPACE}]+`);
 
-// a word: anything except `(`, `)`, `[`, `]`, `"`, `;` and whitespace
-const word = `[^()\\[\\]";\\r\\n${SPACE}]+`;
+// a word: anything except brackets (`()`, `[]`, `{}`), `"`, `;` and
+// whitespace
+const word = `[^(){}\\[\\]";\\r\\n${SPACE}]+`;
 
 // a word in the arguments of a command: it can have brackets, but not at
-// the start, where `(`/`[` start a list (`:)`, `:(`, `f(x)`, a lone `)`)
-const commandWord = `[^(\\[";\\r\\n${SPACE}][^";\\r\\n${SPACE}]*`;
+// the start, where `(`/`[` start a list and `{` a map (`:)`, `:(`, `f(x)`,
+// `:}`, a lone `)`)
+const commandWord = `[^(\\[{";\\r\\n${SPACE}][^";\\r\\n${SPACE}]*`;
 
 module.exports = grammar({
   name: "tpl",
@@ -53,6 +55,7 @@ module.exports = grammar({
       choice(
         $.reader_macro,
         $.list,
+        $.map,
         $.string,
         $.number,
         alias(token(prec(-1, new RegExp(commandWord))), $.identifier),
@@ -72,8 +75,12 @@ module.exports = grammar({
         seq("[", repeat($._list_item), "]"),
       ),
 
+    // `{k v ...}`, which the reader makes `(h/new k v ...)`; not at the top
+    // level, where `{` is freetext
+    map: ($) => seq("{", repeat($._list_item), "}"),
+
     expression: ($) =>
-      choice($.reader_macro, $.list, $.string, $.number, $.identifier),
+      choice($.reader_macro, $.list, $.map, $.string, $.number, $.identifier),
 
     reader_macro: ($) =>
       choice(

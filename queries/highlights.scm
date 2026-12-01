@@ -16,7 +16,7 @@
 ; Queries cannot match at any depth, so the patterns for nested lists
 ; (destructuring, quoted lists) go only to a fixed depth.
 
-["(" ")" "[" "]"] @punctuation.bracket
+["(" ")" "[" "]" "{" "}"] @punctuation.bracket
 
 (number) @number
 (string) @string
