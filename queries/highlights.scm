@@ -60,18 +60,19 @@
   (#match? @number "^#(-?inf|nan)$"))
 
 ; the special forms (and their clauses `catch`/`finally`, the forms in a
-; quasiquote) and the stdlib macros, as a head and as `%name`/`^name`
-; anywhere (the same list as `KEYWORDS` in `lsp/src/tokens.rs`)
+; quasiquote) and the stdlib macros of common constructs (`when`, `for`, …;
+; `KEYWORD_MACROS` in `lsp/src/analysis.rs`), as a head and as
+; `%name`/`^name` anywhere
 (list
   .
   (identifier) @keyword
   (#match? @keyword
-   "^(def|set!|fn|macro|quote|quasiquote|unquote|unquote-splicing|get|top|if|let|do|try|catch|finally|recur|and|or|par|defn|defm|help|when|unless|for|while)$"
+   "^(def|set!|fn|macro|quote|quasiquote|unquote|unquote-splicing|get|top|if|let|do|try|catch|finally|recur|and|or|par|defn|defm|when|unless|for|while)$"
    ))
 
 ([(m_get (identifier) @keyword) (m_top (identifier) @keyword)]
   (#match? @keyword
-   "^(def|set!|fn|macro|quote|quasiquote|unquote|unquote-splicing|get|top|if|let|do|try|catch|finally|recur|and|or|par|defn|defm|help|when|unless|for|while)$"
+   "^(def|set!|fn|macro|quote|quasiquote|unquote|unquote-splicing|get|top|if|let|do|try|catch|finally|recur|and|or|par|defn|defm|when|unless|for|while)$"
    ))
 
 ; definitions
