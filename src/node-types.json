@@ -20,6 +20,10 @@
         "named": true
       },
       {
+        "type": "percent",
+        "named": true
+      },
+      {
         "type": "reader_macro",
         "named": true
       },
@@ -59,6 +63,10 @@
         },
         {
           "type": "number",
+          "named": true
+        },
+        {
+          "type": "percent",
           "named": true
         },
         {
@@ -413,6 +421,10 @@
   },
   {
     "type": "newline",
+    "named": true
+  },
+  {
+    "type": "percent",
     "named": true
   },
   {

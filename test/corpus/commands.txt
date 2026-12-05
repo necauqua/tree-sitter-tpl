@@ -83,10 +83,27 @@ Command takes the rest of the line
     (list
       (identifier)
       (identifier))
-    (number
-      (int))
     (identifier)
     (comment)))
+
+================================================================================
+Numbers in a command
+================================================================================
+!bet doubt 50% 10s 1:30 5) 7 -2.5
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (command_identifier)
+    (identifier)
+    (percent)
+    (identifier)
+    (identifier)
+    (identifier)
+    (number
+      (int))
+    (number
+      (float))))
 
 ================================================================================
 Command without arguments

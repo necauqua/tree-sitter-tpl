@@ -19,6 +19,7 @@
 ["(" ")" "[" "]" "{" "}"] @punctuation.bracket
 
 (number) @number
+(percent) @number
 (string) @string
 ; bare words are symbols, which are data like strings
 (identifier) @string
