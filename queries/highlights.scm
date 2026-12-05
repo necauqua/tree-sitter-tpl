@@ -67,12 +67,12 @@
   .
   (identifier) @keyword
   (#match? @keyword
-   "^(def|set!|fn|macro|quote|quasiquote|unquote|unquote-splicing|get|top|if|let|do|try|catch|finally|recur|and|or|par|defn|defm|when|unless|for|while)$"
+   "^(def|set!|undef|fn|macro|quote|quasiquote|unquote|unquote-splicing|get|top|if|let|do|try|catch|finally|recur|and|or|par|defn|defm|when|unless|for|while)$"
    ))
 
 ([(m_get (identifier) @keyword) (m_top (identifier) @keyword)]
   (#match? @keyword
-   "^(def|set!|fn|macro|quote|quasiquote|unquote|unquote-splicing|get|top|if|let|do|try|catch|finally|recur|and|or|par|defn|defm|when|unless|for|while)$"
+   "^(def|set!|undef|fn|macro|quote|quasiquote|unquote|unquote-splicing|get|top|if|let|do|try|catch|finally|recur|and|or|par|defn|defm|when|unless|for|while)$"
    ))
 
 ; definitions
