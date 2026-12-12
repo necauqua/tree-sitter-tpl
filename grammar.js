@@ -168,9 +168,9 @@ module.exports = grammar({
       token(seq(choice(intLiteral(), hexLiteral(), floatLiteral()), "%")),
 
     // A word that starts as a number, but is not a number: `10s`, `1h30m`,
-    // `1.2.3`, `2024-01-01`, `50%x`. It has the precedence of the number
-    // tokens, thus the longest token wins, and the number tokens win a tie
-    // (`1.5`, `50%`): they are before it in the grammar.
+    // `1.2.3`, `2024-01-01`, `50%x`. It has the same precedence as the
+    // number tokens, thus the longest token wins, and the number tokens win
+    // a tie (`1.5`, `50%`): they are before it in the grammar.
     number_word: () =>
       token(seq(numberStart(), new RegExp(`${wordChar}*`))),
     // the same in the arguments of a command, which can have brackets

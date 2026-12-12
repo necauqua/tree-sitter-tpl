@@ -37,7 +37,7 @@ for (const t of types) {
   }
 }
 
-/** The parent/child pairs of a tree in the S-expression format of the corpus. */
+/** The parent/child pairs of a tree in the corpus S-expression format. */
 function pairs(tree) {
   const found = new Set();
   // MISSING nodes have no children; their token can be `")"` or `"""`
