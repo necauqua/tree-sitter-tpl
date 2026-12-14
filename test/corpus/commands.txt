@@ -152,7 +152,7 @@ Command arguments
       (m_dispatch
         (list
           (identifier))))
-    (list
+    (bracket_list
       (identifier))
     (comment)
     (identifier)

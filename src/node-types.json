@@ -4,6 +4,10 @@
     "named": true,
     "subtypes": [
       {
+        "type": "bracket_list",
+        "named": true
+      },
+      {
         "type": "identifier",
         "named": true
       },
@@ -34,6 +38,29 @@
     ]
   },
   {
+    "type": "bracket_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "newline",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "command",
     "named": true,
     "fields": {},
@@ -41,6 +68,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "bracket_list",
+          "named": true
+        },
         {
           "type": "command_identifier",
           "named": true

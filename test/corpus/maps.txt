@@ -14,7 +14,7 @@ Maps
         (int))
       (string
         (string_text))
-      (list
+      (bracket_list
         (number
           (int)))
       (identifier)

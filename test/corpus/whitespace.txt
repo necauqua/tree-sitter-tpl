@@ -8,9 +8,7 @@ hello (a) world ) " [b]
   (freetext)
   (list
     (identifier))
-  (freetext)
-  (list
-    (identifier)))
+  (freetext))
 
 ================================================================================
 Newlines

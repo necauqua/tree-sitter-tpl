@@ -29,8 +29,9 @@
 
 [(comment) (freetext)] @comment
 
-; the first item of a list is called; the reader skips the newlines and
-; comments before it
+; the first item of a `( )` list is called; the reader skips the newlines
+; and comments before it. A `[ ]` list (`bracket_list`) is a call of
+; `list` (its head is the `[`), thus its first item is not a head
 (list
   .
   [(newline) (comment)]*
@@ -103,19 +104,20 @@
   .
   (identifier) @function.definition)
 
-; quoted lists are data, up to four levels
+; quoted code is data, up to four levels (of any nodes: `( )`, `[ ]` and
+; `{ }` lists, reader macros)
 
 (m_quote
-  (list
+  (_
     [
       (identifier) @string
-      (list
+      (_
         [
           (identifier) @string
-          (list
+          (_
             [
               (identifier) @string
-              (list
+              (_
                 (identifier) @string)
             ])
         ])

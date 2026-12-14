@@ -81,6 +81,7 @@ module.exports = grammar({
       choice(
         $.reader_macro,
         $.list,
+        $.bracket_list,
         $.map,
         $.string,
         $.number,
@@ -89,19 +90,20 @@ module.exports = grammar({
         alias(token(prec(-1, new RegExp(commandWord))), $.identifier),
       ),
 
-    // exclude list, comment starts and newlines so freetext stops there
-    freetext: () => token(prec(-2, /[^(\[;\r\n]+/)),
+    // exclude list, comment starts and newlines so freetext stops there;
+    // `[` and `{` are freetext at the top level
+    freetext: () => token(prec(-2, /[^(;\r\n]+/)),
     // no multiline comments: a comment ends at the end of the line, or after
     // a `;.` (a chat message is one line); other `;` are part of the comment
     comment: () => token(seq(";", /([^;\r\n]|;+[^.;\r\n])*;*/, optional("."))),
 
     _list_item: ($) => choice($.expression, $.comment, $.newline, whitespace),
 
-    list: ($) =>
-      choice(
-        seq("(", repeat($._list_item), ")"),
-        seq("[", repeat($._list_item), "]"),
-      ),
+    list: ($) => seq("(", repeat($._list_item), ")"),
+
+    // `[a b ...]`, which the reader makes `(list a b ...)`; not at the top
+    // level, where `[` is freetext
+    bracket_list: ($) => seq("[", repeat($._list_item), "]"),
 
     // `{k v ...}`, which the reader makes `(h/new k v ...)`; not at the top
     // level, where `{` is freetext
@@ -111,6 +113,7 @@ module.exports = grammar({
       choice(
         $.reader_macro,
         $.list,
+        $.bracket_list,
         $.map,
         $.string,
         $.number,

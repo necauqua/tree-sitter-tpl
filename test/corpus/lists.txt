@@ -8,9 +8,9 @@ Empty lists
 (source_file
   (list
     (list)
+    (bracket_list)
     (list)
-    (list)
-    (list
+    (bracket_list
       (newline))))
 
 ================================================================================
@@ -22,11 +22,11 @@ Nested lists
 (source_file
   (list
     (identifier)
-    (list
+    (bracket_list
       (identifier)
       (list
         (identifier)
-        (list
+        (bracket_list
           (identifier))))
     (identifier)))
 
@@ -43,10 +43,83 @@ Wrong closing bracket
 ================================================================================
 Unclosed bracket list
 ================================================================================
-[a
+([a
+--------------------------------------------------------------------------------
+
+(source_file
+  (ERROR
+    (identifier)))
+
+================================================================================
+Bracket list items
+================================================================================
+(f [a "b" 50% {c 1} 'd %e ; c
+  [g (h)]] '[i] `[~[j] ~@[k]] %[l] ^[m] {n [o] p (q)})
 --------------------------------------------------------------------------------
 
 (source_file
   (list
     (identifier)
-    (MISSING "]")))
+    (bracket_list
+      (identifier)
+      (string
+        (string_text))
+      (percent)
+      (map
+        (identifier)
+        (number
+          (int)))
+      (reader_macro
+        (m_quote
+          (identifier)))
+      (reader_macro
+        (m_get
+          (identifier)))
+      (comment)
+      (newline)
+      (bracket_list
+        (identifier)
+        (list
+          (identifier))))
+    (reader_macro
+      (m_quote
+        (bracket_list
+          (identifier))))
+    (reader_macro
+      (m_quasiquote
+        (bracket_list
+          (reader_macro
+            (m_unquote
+              (bracket_list
+                (identifier))))
+          (reader_macro
+            (m_unquote_splicing
+              (bracket_list
+                (identifier)))))))
+    (reader_macro
+      (m_get
+        (bracket_list
+          (identifier))))
+    (reader_macro
+      (m_top
+        (bracket_list
+          (identifier))))
+    (map
+      (identifier)
+      (bracket_list
+        (identifier))
+      (identifier)
+      (list
+        (identifier)))))
+
+================================================================================
+Brackets at the top level are freetext
+================================================================================
+[a (b)] [c]
+--------------------------------------------------------------------------------
+
+(source_file
+  (freetext)
+  (list
+    (identifier))
+  (freetext))
