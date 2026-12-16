@@ -129,7 +129,6 @@ module.exports = grammar({
         $.m_unquote_splicing,
         $.m_unquote,
         $.m_get,
-        $.m_top,
         $.m_dispatch,
       ),
 
@@ -139,7 +138,6 @@ module.exports = grammar({
     m_unquote_splicing: ($) => seq("~@", $.expression),
     m_unquote: ($) => seq("~", $.expression),
     m_get: ($) => seq("%", $.expression),
-    m_top: ($) => seq("^", $.expression),
     // the reader checks the word (`t`, `f`, `inf`, `-inf`, `nan`), so that
     // e.g. `#true` is an error and not `#t rue`
     m_dispatch: ($) =>

@@ -171,31 +171,16 @@ Reader macro argument kinds
           (string_text))))))
 
 ================================================================================
-Top reader macro
+A caret is a word character
 ================================================================================
-(^a ^%b ^(c) ^"s" ^1 a^b)
+(^a ^%b ^(c) a^b)
 --------------------------------------------------------------------------------
 
 (source_file
   (list
-    (reader_macro
-      (m_top
-        (identifier)))
-    (reader_macro
-      (m_top
-        (reader_macro
-          (m_get
-            (identifier)))))
-    (reader_macro
-      (m_top
-        (list
-          (identifier))))
-    (reader_macro
-      (m_top
-        (string
-          (string_text))))
-    (reader_macro
-      (m_top
-        (number
-          (int))))
+    (identifier)
+    (identifier)
+    (identifier)
+    (list
+      (identifier))
     (identifier)))

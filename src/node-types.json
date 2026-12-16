@@ -199,21 +199,6 @@
     }
   },
   {
-    "type": "m_top",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "expression",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "m_unquote",
     "named": true,
     "fields": {},
@@ -314,10 +299,6 @@
           "named": true
         },
         {
-          "type": "m_top",
-          "named": true
-        },
-        {
           "type": "m_unquote",
           "named": true
         },
@@ -408,10 +389,6 @@
   },
   {
     "type": "]",
-    "named": false
-  },
-  {
-    "type": "^",
     "named": false
   },
   {

@@ -38,18 +38,10 @@
   .
   (identifier) @function)
 
-["'" "`" "~" "~@" "%" "^"] @operator
+["'" "`" "~" "~@" "%"] @operator
 ; variables are `property`, the same style as the `variable`
 ; tokens of tpl-lsp (`lsp-zed/languages/tpl/semantic_token_rules.json`)
 (m_get [(identifier) (number)] @property)
-(m_top (identifier) @property)
-
-; `(^name ...)` is a call, as `(name ...)`
-(list
-  .
-  (reader_macro
-    (m_top
-      (identifier) @function)))
 
 (m_dispatch
   "#" @punctuation.special
@@ -64,17 +56,17 @@
 ; the special forms (and their clauses `catch`/`finally`, the forms in a
 ; quasiquote) and the stdlib macros of common constructs (`when`, `for`, …;
 ; `KEYWORD_MACROS` in `lsp/src/analysis.rs`), as a head and as
-; `%name`/`^name` anywhere
+; `%name` anywhere
 (list
   .
   (identifier) @keyword
   (#match? @keyword
-   "^(def|set!|undef|fn|macro|quote|quasiquote|unquote|unquote-splicing|get|top|if|let|do|try|catch|finally|recur|and|or|par|defn|defm|when|unless|for|while|cond|if-let|when-let|cond-let)$"
+   "^(def|set!|undef|fn|macro|quote|quasiquote|unquote|unquote-splicing|get|if|let|do|try|catch|finally|recur|and|or|par|defn|defm|when|unless|for|while|cond|if-let|when-let|cond-let)$"
    ))
 
-([(m_get (identifier) @keyword) (m_top (identifier) @keyword)]
+((m_get (identifier) @keyword)
   (#match? @keyword
-   "^(def|set!|undef|fn|macro|quote|quasiquote|unquote|unquote-splicing|get|top|if|let|do|try|catch|finally|recur|and|or|par|defn|defm|when|unless|for|while|cond|if-let|when-let|cond-let)$"
+   "^(def|set!|undef|fn|macro|quote|quasiquote|unquote|unquote-splicing|get|if|let|do|try|catch|finally|recur|and|or|par|defn|defm|when|unless|for|while|cond|if-let|when-let|cond-let)$"
    ))
 
 ; definitions

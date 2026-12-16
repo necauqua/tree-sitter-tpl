@@ -382,10 +382,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "m_top"
-        },
-        {
-          "type": "SYMBOL",
           "name": "m_dispatch"
         }
       ]
@@ -448,19 +444,6 @@
         {
           "type": "STRING",
           "value": "%"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "expression"
-        }
-      ]
-    },
-    "m_top": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "^"
         },
         {
           "type": "SYMBOL",

@@ -54,7 +54,7 @@ Unclosed bracket list
 Bracket list items
 ================================================================================
 (f [a "b" 50% {c 1} 'd %e ; c
-  [g (h)]] '[i] `[~[j] ~@[k]] %[l] ^[m] {n [o] p (q)})
+  [g (h)]] '[i] `[~[j] ~@[k]] %[l] {n [o] p (q)})
 --------------------------------------------------------------------------------
 
 (source_file
@@ -98,10 +98,6 @@ Bracket list items
                 (identifier)))))))
     (reader_macro
       (m_get
-        (bracket_list
-          (identifier))))
-    (reader_macro
-      (m_top
         (bracket_list
           (identifier))))
     (map
